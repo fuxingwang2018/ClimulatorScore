@@ -1,5 +1,6 @@
 #!/bin/bash 
-#SBATCH -A NAISS2026-4-912-gpu
+###SBATCH -A NAISS2026-4-912-gpu
+#SBATCH -A EHPC-DEV-2026d11-195-gpu
 ###SBATCH -N 1 
 #SBATCH -t 00:30:00
 #SBATCH -J stem
@@ -14,13 +15,13 @@
 ###SBATCH --mem-per-cpu=10G 
 #SBATCH --mem-per-gpu=400G
 
-DOMAIN='EmiliaRomagna'
-#DOMAIN='TestDomain'
+#DOMAIN='EmiliaRomagna'
+DOMAIN='TestDomain'
 #VARIABLE='tas_mrsol' #'pr' #tas
-VARIABLE='pr' #'pr' #tas
+VARIABLE='tas' #'pr' #tas
 #GCM='ECE'
 GCM='ERAI'
-YEAR='2003'
+YEAR='2009' #2003
 echo 'domain is' ${DOMAIN}
 
 

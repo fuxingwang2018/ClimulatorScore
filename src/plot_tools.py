@@ -47,6 +47,7 @@ def plot_and_save_maps_latlon(statistics, lat2d, lon2d, titles, output_file, \
     vmin=None, vmax=None, cmap='coolwarm', fig_parameters=None):
 
 
+    add_text = False
     print([type(x) for x in statistics])
     print([np.shape(x) for x in statistics])
     if np.isfinite(statistics).any():
@@ -204,7 +205,7 @@ def plot_and_save_maps_latlon(statistics, lat2d, lon2d, titles, output_file, \
             axes[i].text(text_x, text_y, f"{stat_domain_ave:.2f}",
                 color='white', fontsize=fontsize_def, ha='right', va='bottom',
                 bbox=dict(facecolor='black', alpha=0.5, edgecolor='none'))
-            if i > 0 and 'Mean Value' in title:
+            if i > 0 and 'Mean Value' in title and add_text:
                 axes[i].text(text_rmse_x, text_rmse_y, f"RMSE: {stats_pre_define[text_experiment][text_variable]['rmse'][i-1]:.2f}",
                 #axes[i].text(text_rmse_x, text_rmse_y, f"RMSE: {stats_pre_define['evaluation_exp']['tas']['rmse'][i-1]:.2f}",
                     color='white', fontsize=fontsize_def, ha='right', va='bottom',
