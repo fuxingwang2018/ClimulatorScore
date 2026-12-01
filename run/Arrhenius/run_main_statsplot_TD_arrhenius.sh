@@ -3,7 +3,7 @@
 #SBATCH -A EHPC-DEV-2026d11-195-gpu
 ###SBATCH -N 1 
 #SBATCH -t 00:30:00
-#SBATCH -J stem
+#SBATCH -J stTD
 #SBATCH --chdir=/nobackup/proj/disk/hclimai/personal/fuxing/log/log_stats/
 #SBATCH --error=%x-%j.error 
 #SBATCH --output=%x-%j.out

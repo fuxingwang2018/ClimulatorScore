@@ -24,6 +24,18 @@ data_path:
   SRGAN 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
   SRGAN_VB 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_VB_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
   SRGAN_VD 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_VD_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_VE 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_VE_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_prelut_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_F128 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_f128_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F128 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_prelut_f128_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F128_VE 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_prelut_f128_ve_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_VE 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_prelut_ve_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  #SRGAN_PRELUT_F96 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH100_tas_ntnorog_prelut_f96_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F96_VE 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH50_tas_ntnorog_prelut_f96_ve_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F96_VE_ADV001 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH50_tas_ntnorog_prelut_f96_ve_adv001_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F96_ADV001 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH50_tas_ntnorog_prelut_f96_adv001_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F96_M09 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH50_tas_ntnorog_prelut_f96_m09_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN_PRELUT_F96_VE_M09 3km tas: "${base_dir}/SG/SRGAN_OUT/EPOCH50_tas_ntnorog_prelut_f96_ve_m09_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
 
 reference_experiment:
   HCLIM 3km:
@@ -34,21 +46,69 @@ reference_experiment:
   SRGAN 3km: 'HCLIM 3km'
   SRGAN_VB 3km: 'HCLIM 3km'
   SRGAN_VD 3km: 'HCLIM 3km'
+  SRGAN_VE 3km: 'HCLIM 3km'
+  SRGAN_PRELUT 3km: 'HCLIM 3km'
+  SRGAN_F128 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F128 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F128_VE 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_VE 3km: 'HCLIM 3km'
+  #SRGAN_PRELUT_F96 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F96_VE 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F96_VE_ADV001 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F96_ADV001 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F96_M09 3km: 'HCLIM 3km'
+  SRGAN_PRELUT_F96_VE_M09 3km: 'HCLIM 3km'
 
 time_range:
-  HCLIM 12km: {'mrsol': {'start_date': ["2000-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+  HCLIM 12km: {
               'tas': {'start_date': ["2000-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
               'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
-  HCLIM 3km: {'mrsol': {'start_date': ["2000-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+  HCLIM 3km: {
              'tas': {'start_date': ["2000-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
-  SRGAN 3km: {'mrsol':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6, }, 
+  SRGAN 3km: {
               'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
               'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
-  SRGAN_VB 3km: {'mrsol':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6, }, 
+  SRGAN_VB 3km: {
               'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
               'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
-  SRGAN_VD 3km: {'mrsol':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6, }, 
+  SRGAN_VD 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_VE 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_F128 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F128 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F128_VE 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_VE 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  #SRGAN_PRELUT_F96 3km: {
+  #            'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+  #            'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F96_VE 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F96_VE_ADV001 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F96_ADV001 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F96_M09 3km: {
+              'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
+  SRGAN_PRELUT_F96_VE_M09 3km: {
               'tas':{'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}, 
               'target': {'start_date': ["2009-01-01 00:00"], 'end_date': ["2009-12-31 24:00"], 'step_hours': 6}}
 
@@ -74,7 +134,7 @@ min_max_scale:
   #'variance_ratio':
   #'wasserstein':
   'percentile_99': 
-  'mean_value': 
+  'mean_value':
   #'abs_value':
   #'std':
 
@@ -91,8 +151,8 @@ unit_convert:
   'hfls': 1.0
 
 fig_parameters:
-  'nrows_def': 3
-  'ncols_def': 2
+  'nrows_def': 4
+  'ncols_def': 5
   'figsize_def': [35,20]
   'fontsize_def': 18
   'nlevels_def': 11
