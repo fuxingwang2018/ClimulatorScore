@@ -11,6 +11,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=32
 ###SBATCH --mem=80G
+#SBATCH --account=spsewang
 
 DOMAIN='TestDomain'
 VARIABLE='tas' #'pr' #tas

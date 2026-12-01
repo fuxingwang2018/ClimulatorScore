@@ -26,7 +26,7 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
         'hfls': {'CNN': 'test'}, \
         'mrsol': {'CNN': 'test'}, \
         #'pr': {'CNN': 'pr'}, \
-        'pr': {'CNN': 'test', 'CNN_WT': 'test', 'CNN_NT': 'test', 'CNN_NPNOROG': 'test', 'CNN_WPNOROG': 'pr',}, \
+        'pr': {'STRIDE': 'prcp', 'CNN': 'test', 'CNN_WT': 'test', 'CNN_NT': 'test', 'CNN_NPNOROG': 'test', 'CNN_WPNOROG': 'pr',}, \
         'snc': {'CNN': 'test'}, \
         }
 
@@ -71,7 +71,7 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
         else:
             var_name = experiment_name_origin.strip().split()[-1]
             print('var_name, experiment_name_origin, experiment_name', var_name, experiment_name_origin, experiment_name)
-            if 'CNN' in experiment_name:
+            if 'CNN' in experiment_name or 'STRIDE' in experiment_name:
                 #daily_ds = ds[var_name_modify[var_name][method]].resample(time='1D').mean()
                 #experiment_val[experiment_name][var_name] = daily_ds.values #* unit_convert[var_name]  # Convert to mm/day for pr
                 experiment_val[experiment_name][var_name] = ds[var_name_modify[var_name][method]].values #* unit_convert[var_name]  # Convert to mm/day for pr
@@ -107,21 +107,50 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
         if '12km' in experiment_name:
             low_res_shape, high_res_shape = experiment_val[experiment_name][variables[0]].shape, experiment_val[key_3km][variables[0]].shape
 
+        """
         #for key_hr, values_hr in var_high_res_adjusted_dict.items():
         #if 'HCLIM 12km' in experiment_name:
         if '12km' in experiment_name:
           for var_name in variables:
             residue_geo = []
             for i in range(len(low_res_shape)):
-                #print ('high_res_shape[i] % low_res_shape[i]', var_name, i, high_res_shape[i], low_res_shape[i])
+                print ('high_res_shape[i] % low_res_shape[i]', var_name, i, high_res_shape[i], low_res_shape[i])
                 residue_geo.append(high_res_shape[i] % low_res_shape[i])
                 if residue_geo[i] != 0:
                     print('Not divisible:', high_res_shape[i], low_res_shape[i], i, residue_geo[i])
                     if i == 2 and residue_geo[i] == 2:
                         experiment_val[key_3km][var_name] = experiment_val[key_3km][var_name][:, :, 1:-1] # remove the 1st and last elements
+        """
 
+    """
     lat = lat_dict[key_3km]
     lon = lon_dict[key_3km]
+    """
+
+    # 1. Work out, once, how many points to drop at each end of each spatial axis
+    crop = {1: 0, 2: 0}   # axis -> points removed at each end (axis 0 = time, never cropped)
+    for axis, (hr, lr) in enumerate(zip(high_res_shape, low_res_shape)):
+        residue = hr % lr
+        if residue == 0:
+            continue
+        print('Not divisible:', hr, lr, axis, residue)
+        if axis not in crop:
+            raise ValueError(f'Axis {axis} is not divisible ({hr} % {lr} = {residue}), cannot crop')
+        if residue % 2:
+            raise ValueError(f'Odd residue {residue} on axis {axis}: cannot crop symmetrically')
+        crop[axis] = residue // 2
+
+    # 2. Apply it once to every variable and to the coordinates
+    if any(crop.values()) and any('12km' in name for name in experiment_dict):
+        cy, cx = crop[1], crop[2]
+        for var_name in variables:
+            experiment_val[key_3km][var_name] = experiment_val[key_3km][var_name][:, trim(cy), trim(cx), ...]
+
+        lat = crop_coord(lat_dict[key_3km], cy, cx, 'lat')
+        lon = crop_coord(lon_dict[key_3km], cy, cx, 'lon')
+    else:
+        lat = lat_dict[key_3km]
+        lon = lon_dict[key_3km]
 
     # Loop over nested dict
     #for experiment_name in experiment_val:
@@ -132,3 +161,17 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
     #        experiment_val[experiment_name][var_name] = arr
 
     return experiment_val, lat, lon
+
+
+def trim(n):
+    """Slice that removes n points from both ends (safe for n == 0)."""
+    return slice(n, -n) if n else slice(None)
+
+
+def crop_coord(coord, crop_y, crop_x, kind):
+    """Crop a 1D (lat: y axis, lon: x axis) or 2D (y, x) coordinate array."""
+    if coord.ndim == 2:
+        return coord[trim(crop_y), trim(crop_x)]
+    return coord[trim(crop_y if kind == 'lat' else crop_x)]
+
+

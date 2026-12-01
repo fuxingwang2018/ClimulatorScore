@@ -1,0 +1,112 @@
+base_dir: "/ec/res4/scratch/smf/HCLIMAI/STRIDE_RUNS/"
+GCM: "ECMWF-ERAINT"
+FIRST_YEAR_12km: "1998"
+LAST_YEAR_12km: "2018"
+FIRST_YEAR_3km: "1998"
+LAST_YEAR_3km: "2018"
+
+variables: 
+  - "pr"
+
+experiment: "STRIDE_NorCP_SSE_fix_ep50"
+MLEXP: ''
+CNNEXP: ''
+SRGANEXP: ''
+FREQUENCY: '6hr'
+
+data_path:
+  HCLIM 3km pr: "/scratch/smf/HCLIMAI/NorCP_SSE/cropped/${GCM}/3km/6hr/pr/pr_3km_6hr_${FIRST_YEAR_3km}01010300-${LAST_YEAR_3km}12312100.nc"
+  HCLIM 12km pr: "/scratch/smf/HCLIMAI/NorCP_SSE/cropped/${GCM}/12km/6hr/pr/pr_12km_6hr_${FIRST_YEAR_12km}01010300-${LAST_YEAR_12km}12312100.nc"
+  #STRIDE 3km pr: "${base_dir}/pipeline_norcp_atos_ep50/generation/netcdf/pmm.nc"
+  STRIDE 3km pr: "${base_dir}/pipeline_norcp_fix_atos_ep50/generation/netcdf/pmm.nc"
+  #STRIDE 3km pr: "${base_dir}/pipeline_norcp_atos2/generation/netcdf/ensemble_mean.nc"
+
+reference_experiment:
+  HCLIM 3km:
+  HCLIM 12km: 'HCLIM 3km'
+  STRIDE 3km: 'HCLIM 3km'
+
+#time_range:
+#  HCLIM 12km: {'pr': {'start_date': ["1998-01-01 00:00"], 'end_date': ["2018-12-31 24:00"], 'step_hours': 6}, 
+#              'target': {'start_date': ["2013-01-01 00:00"], 'end_date': ["2013-12-31 24:00"], 'step_hours': 6}, 
+#             }
+#  HCLIM 3km:  {'pr': {'start_date': ["1998-01-01 00:00"], 'end_date': ["2018-12-31 24:00"], 'step_hours': 6}, 
+#              'target': {'start_date': ["2013-01-01 00:00"], 'end_date': ["2013-12-31 24:00"], 'step_hours': 6}, 
+#             }
+#  STRIDE 3km:  {'pr': {'start_date': ["2013-01-01 00:00"], 'end_date': ["2014-01-10 24:00"], 'step_hours': 6}, 
+#              'target': {'start_date': ["2013-01-01 00:00"], 'end_date': ["2013-12-31 24:00"], 'step_hours': 6}, 
+#             }
+time_range:
+  HCLIM 12km:
+    pr:
+      start_date: ["1998-01-01 00:00"]
+      end_date: ["2018-12-31 24:00"]
+      step_hours: 6
+    target:
+      start_date: ["2013-01-01 00:00"]
+      end_date: ["2013-12-31 24:00"]
+      step_hours: 6
+
+  HCLIM 3km:
+    pr:
+      start_date: ["1998-01-01 00:00"]
+      end_date: ["2018-12-31 24:00"]
+      step_hours: 6
+    target:
+      start_date: ["2013-01-01 00:00"]
+      end_date: ["2013-12-31 24:00"]
+      step_hours: 6
+
+  STRIDE 3km:
+    pr:
+      start_date: ["2013-01-01 00:00"]
+      end_date: ["2018-12-30 24:00"]
+      step_hours: 6
+    target:
+      start_date: ["2013-01-01 00:00"]
+      end_date: ["2013-12-31 24:00"]
+      step_hours: 6
+
+output_dir: "${base_dir}/statistic_figs/" 
+
+statistics:
+  #- rmse
+  #- correlation
+  #- mean_bias
+  #- variance_ratio
+  #- wasserstein
+  - percentile_99
+  - mean_value
+  #- abs_value
+  #- std
+
+min_max_scale:
+  #'rmse': 
+  #'correlation': [0.88, 1.00]
+  #'mean_bias':
+  #'variance_ratio':
+  #'wasserstein':
+  'percentile_99': 
+  'mean_value':
+  #'abs_value':
+  #'std':
+
+abs_value_max_scale:
+  'pr': 0.5
+  'tas': 1.0
+  'mrsol': 1.0
+  'hfls': 1.0
+
+unit_convert:
+  'pr': 86400.0
+  'tas': 1.0
+  'mrsol': 1.0
+  'hfls': 1.0
+
+fig_parameters:
+  'nrows_def': 3
+  'ncols_def': 2
+  'figsize_def': [35,20]
+  'fontsize_def': 18
+  'nlevels_def': 11
+  'extend_def': 'neither'
