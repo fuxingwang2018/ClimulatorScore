@@ -8,12 +8,12 @@
 #SBATCH --error=%x-%j.error 
 #SBATCH --output=%x-%j.out
 #SBATCH -n 1
-#SBATCH -c 48
-#SBATCH --cpus-per-task=16
+###SBATCH -c 48
+###SBATCH --cpus-per-task=16
 #SBATCH --gpus 1
 #SBATCH -p gpu
 ###SBATCH --mem-per-cpu=10G 
-#SBATCH --mem-per-gpu=400G
+###SBATCH --mem-per-gpu=400G
 
 DOMAIN='EmiliaRomagna'
 #DOMAIN='TestDomain'
@@ -21,7 +21,7 @@ DOMAIN='EmiliaRomagna'
 VARIABLE='tas' #'pr' #tas
 #GCM='ECE'
 GCM='ERAI'
-YEAR='2009' #2003
+YEAR='2009' #2009, 2003
 echo 'domain is' ${DOMAIN}
 
 
