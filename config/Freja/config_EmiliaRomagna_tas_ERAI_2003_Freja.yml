@@ -13,7 +13,8 @@ variables:
 
 #experiment: "SRGAN_CNN_ERAI_2003"
 #experiment: "SRGAN_WTWOROG_CNN_ERAI_test2y_2003"
-experiment: "SRGAN_WTNOROG_CNN_ERAI_test2y_2003"
+#experiment: "SRGAN_WTNOROG_CNN_ERAI_test2y_2003"
+experiment: "SRGAN_NTNOROGWSM_CNN_ERAI_test2y_2003"
 MLEXP: ''
 CNNEXP: ''
 SRGANEXP: ''
@@ -26,7 +27,11 @@ data_path:
   CNN 3km tas: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/AIES_revision_aug2026/TAS_ERAI-HI2HI-2003/prediction.nc"
   #SRGAN 3km tas: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_arrhenius/predictant_ypred_1.nc"
   #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
-  SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmt_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmt_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
+  # train 2000-2002, 2004-2008, test 2009, NTNOROGWSM
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_E100_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
+  SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_v2_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
   
   #SRGAN_NTNOROG 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
   #SRGAN_NTNOROG_TILE 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_tile_ERAI_2003_2009_arrhenius/predictant_ypred_1.nc"
@@ -119,7 +124,7 @@ time_range:
              'target': {'start_date': ["2003-01-01 00:00"], 'end_date': ["2003-12-31 24:00"], 'step_hours': 6} }
 #  target: {'start_date': ["2003-01-01 00:00"], 'end_date': ["2003-12-31 24:00"], 'step_hours': 6}
 
-output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2003/TEST_2003_2009/" 
+output_dir: "${base_dir}/statistic_figs/1var/paper_revision2/2003/TEST_2003_2009/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2003/SRGAN_WTWOROG/" 
 
 statistics:

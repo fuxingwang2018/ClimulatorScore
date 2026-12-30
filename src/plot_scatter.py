@@ -14,17 +14,27 @@ def main():
     #test_date = "20050601T0000"
     #test_date = "20050601"
     #test_date = 'Season 2005 JJA'
-    test_date = 'Season 2003 JJA'
-    #test_date = 'Day 20030815T1200' 
+    #test_date = 'Season 2003 JJA'
+    test_date = 'Day 20030815T1200' 
     #model = 'HCLIM'
     #model = 'CNN'
-    model = 'SRGAN'
+    #model = 'SRGAN_test'
     #model = 'SRGAN_TAS_WSM_SCALETIME_GPUFIX_NSTD0.03_BS50_ERAI'
     #model = 'SRGAN_TAS_WSM_SCALETIMESAVED_GPUFIX_BS50_DLR1E-5_ERAI'
     #model = 'SRGAN_T_WSMT_SCALETIME_BS50_LAMB01_ERAI_pred_2009_v2'
+    #model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_ERAI_2003_ATOS'
+    #model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_ERAI_2003_ARRHENIUS'
+    model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_v2_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_v2_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vh_adv001_m09_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vf_adv001_m09_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vf_adv001_m09_v2_ERAI_2003_ARRHENIUS'
 
     basedir, x_file, y_file = get_file(model, test_date)
-    lat_min, lat_max, lon_min, lon_max, outdir_fig, label_def, title_def, var_names = get_parameters(model, test_date)
+    print('basedir, x_file, y_file', basedir, x_file, y_file)
+    lat_min, lat_max, lon_min, lon_max, outdir_fig, label_def, title_def, var_names = \
+        get_parameters(model, test_date)
     if 'HCLIM' in model and '20030815' in test_date:
         var1_flat, var2_flat = get_data_predefined()
     else:
@@ -33,6 +43,7 @@ def main():
 
 def get_file(model, test_date):
 
+    basedir = ''
     # for paper
     ##basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/EPOCH100_tas_wsmt_scale_time_stdscaler_gpufix_bs50_ERAI_atos/"
     ##basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/EPOCH100_tas_wsmt_scale_time_stdscaler_gpufix_bs50_ERAI_atos_v2/"
@@ -56,7 +67,6 @@ def get_file(model, test_date):
             y_file = f"predictant_ypred_1.nc"
 
     elif 'Season' in test_date and '2005' in test_date:
-        basedir = ''
         SM_FILE = "EPOCH100_tas_wsm_lnoise0.1_ECEHis_atos"
         SRGAN_EXP = "EPOCH100_tas_wt_worog_ECEHist_atos"
         #SRGAN_EXP = "EPOCH100_tas_wsmto_ECEHist_arrhenius"
@@ -98,14 +108,22 @@ def get_file(model, test_date):
             #x_file = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/cropped/Emulator_HCLIM_Experiment_r1/12km/6hr/mrsol_12km_PDP_6hr_200306010000-200306050600.nc"
             x_file = f"mrsol_3km_PDP_6hr_200306010000-200306050600.nc"
             y_file = f"tas_ALP3_3km_PDP_6hr_200306010000-200306050600.nc"
-        elif 'SRGAN' in model:
+        elif 'SRGAN' in model: #.split():
             # used in submitted manuscript, EPOCH100_tas_wsm_scale_time_presaved_stdscaler_gpufix_lnoise0.1_bs50_ERAI_pred_atos
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/EPOCH100_tas_wsm_scale_time_presaved_stdscaler_gpufix_lnoise0.1_bs50_ERAI_pred_atos/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/EPOCH100_tas_wsmt_bs50_ERAI_pred_paper_r1_atos/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/EPOCH100_tas_wsmt_bs50_ERAI_pred_paper_r1_v3_atos/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_predonly_arrhenius/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_lnoise0.1_ERAI_2003_predonly_arrhenius/"
-            basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_lnoise0.1_v2_ERAI_2003_predonly_arrhenius/" # OK 2026 Aug 30
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_lnoise0.1_v2_ERAI_2003_predonly_arrhenius/" # OK 2026 Aug 30
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_arrhenius" # 
+            basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ATOS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_atos" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vh_adv001_m09_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_v2_ERAI_2003_predonly_arrhenius/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_v3_ERAI_2003_predonly_arrhenius/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_lnoise0.1_ERAI_2003_predonly_arrhenius/" 
@@ -248,7 +266,6 @@ def get_parameters(model, test_date):
             number_def = '(f)'
 
     outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/scatter/"
-    outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/scatter/"
     label_def = {'xlabel': "Soil Moisture at Top 1cm (m3/m3)", 'ylabel': "2-m Air Temperature (K)"}
     #title_def = f"{number_def} {model} {var_names['var2']} vs. {var_names['var1']} ({test_date})"
     title_def = f"{number_def} {model}"
@@ -302,8 +319,8 @@ def get_data_by_file(basedir, x_file, y_file, var_names, lat_min, lat_max, lon_m
     #    var1_ds = xr.open_dataset(x_file) 
     #    var2_ds = xr.open_dataset(basedir + y_file)
     else:
-        var1_ds = xr.open_dataset(basedir + x_file) 
-        var2_ds = xr.open_dataset(basedir + y_file)
+        var1_ds = xr.open_dataset(basedir + '/' + x_file) 
+        var2_ds = xr.open_dataset(basedir + '/' + y_file)
     print("-1 var2_ds=", var2_ds)
     print("-1 var1_ds=", var1_ds)
 
@@ -403,8 +420,8 @@ def get_data_by_file(basedir, x_file, y_file, var_names, lat_min, lat_max, lon_m
     var2 = var2.mean(dim=spatial_dims) #, skipna=True)
     var1 = var1.mean(dim=spatial_dims) #, skipna=True)
     print('spatial_dims', spatial_dims)
-    print('var1 ave', var1.shape, np.max(var1), np.min(var1))
-    print('var2 ave', var2.shape, np.max(var2), np.min(var2))
+    print('var1 ave', var1.shape, np.max(var1), np.min(var1), var1)
+    print('var2 ave', var2.shape, np.max(var2), np.min(var2), var2)
 
     # Flatten the data
     var2_flat = var2.values.flatten()
@@ -459,7 +476,7 @@ def plot_scat(var1_flat, var2_flat, model, test_date, label_def, title_def, outd
     if 'HCLIM' in model and '20030815' in test_date:
         n = 0 # 15 Aug 2003, 12 UTC
     else:
-        n = 303 - 1 # 15 Aug 2003, 12 UTC
+        n = 0 #len(var1_flat) - 1 # 303 - 1 # 15 Aug 2003, 12 UTC
     # --- Create scatter plot ---
     plt.figure(figsize=(6, 6))
     plt.scatter(var1_flat, var2_flat, alpha=0.3, s=16)
@@ -486,5 +503,5 @@ def plot_scat(var1_flat, var2_flat, model, test_date, label_def, title_def, outd
     plt.savefig(f"{outdir_fig}/Scatter_{model}_{var_names['var1']}_{var_names['var2']}_{combined_test_date}.png", dpi=300, bbox_inches='tight')
 
 
-#if __name__ == "__main__":
-#    main()
+if __name__ == "__main__":
+    main()

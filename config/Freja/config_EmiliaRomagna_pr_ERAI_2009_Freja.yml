@@ -16,9 +16,10 @@ variables:
 #experiment: "SRGAN_WPWOROG_CNN_ERAI_SCSTD_GPU_paper"
 #experiment: "SRGAN_NPNOROG_CNN_ERAI_SCSTD_GPU_paper"
 #experiment: "SRGAN_NPNOROG_CNN_ERAI_test2y_2009"
+experiment: "SRGAN_NPNOROGWSM_CNN_ERAI_test2y_2009"
 #experiment: "SRGAN_WPWOROG_CNN_ERAI_test2y_2009"
 #experiment: "SRGAN_WPWOROG_CNN_ERAI_PSD_paper"
-experiment: "SRGAN_NOROG_CNN_ERAI_test2y_2009_PSD"
+#experiment: "SRGAN_NOROG_CNN_ERAI_test2y_2009_PSD"
 #experiment: "CNN_WP_NP_ERAI_SCSTD_GPU_paper"
 MLEXP: ''
 CNNEXP: ''
@@ -40,8 +41,11 @@ data_path:
   # No P No OROG
   ###SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/EPOCH100_pr_scale_time_stdscaler_np_norog_gpufix_bs50_ERAI_atos_v2/predictant_ypred_1.nc"
   #SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_corrv2_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc" #PSD
-  SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_corr_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc" #BIAS, RMSE, P99
+  #SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_corr_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc" #BIAS, RMSE, P99
   ###SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  # No P No OROG with SM
+  SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc" #BIAS, RMSE, P99
+  #SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_prelut_vh_adv001_m09_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc" #BIAS, RMSE, P99
 
   # CNN with pr as input
   #CNN_NPNOROG 3km pr: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_HCLIM_CRM_T_SM/cnn_prediction_pr_2009.nc"
@@ -115,35 +119,36 @@ time_range:
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/CNN_NT/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/SRGAN_NPNOROG/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/TEST_2003_2009/" 
-output_dir: "${base_dir}/statistic_figs/psd/" 
+output_dir: "${base_dir}/statistic_figs/1var/paper_revision2/2009/TEST_2003_2009/" 
+#output_dir: "${base_dir}/statistic_figs/psd/" 
 
 statistics:
   #- rmse
   #- cpl_corr
   #- correlation
-  #- mean_bias
-  #- percentile_99_bias
+  - mean_bias
+  - percentile_99_bias
   #- variance_ratio
   #- wasserstein
-  #- percentile_99
-  #- mean_value
+  - percentile_99
+  - mean_value
   #- abs_value
   #- std
-  - psd
+  #- psd
 
 min_max_scale:
   #'rmse': 
   #'correlation': [0.88, 1.00]
   #'cpl_corr':
-  #'mean_bias': [-4, 4] 
-  #'percentile_99_bias': [-50, 50] 
+  'mean_bias': [-4, 4] 
+  'percentile_99_bias': [-50, 50] 
   #'variance_ratio':
   #'wasserstein':
-  #'percentile_99': [0, 120] 
-  #'mean_value': [0, 15]
+  'percentile_99': [0, 120] 
+  'mean_value': [0, 15]
   #'abs_value':
   #'std':
-  'psd':
+  #'psd':
 
 abs_value_max_scale:
   'pr': 0.5

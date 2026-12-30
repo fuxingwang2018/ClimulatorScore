@@ -3,6 +3,7 @@ import xarray as xr
 import matplotlib.pyplot as plt
 import tensorflow as tf
 import sys
+import os
 import pandas as pd
 
 # ── masking approach for fixed-size model ────────────────────────────────
@@ -243,7 +244,7 @@ def cut_domain(ds_ypred, ds_pred):
 
 def main():
 
-    MLMODEL = "CNN" #'SRGAN' #CNN
+    MLMODEL = "SRGAN" #'SRGAN' #CNN
     FILL       = -9999.9
     FIXED_BS   = 50          # must match model's fixed batch size
     MRSOL_IDX  = 20         # index of mrsol in your 22 channels — verify this!
@@ -255,7 +256,8 @@ def main():
         "ta500", "ta700", "ta850", "ta950",
         "ua500", "ua700", "ua850", "ua950",
         "va500", "va700", "va850", "va950",
-        "mrsol", "tas"                          # tas here = low-res input channel
+        "mrsol", 
+        #"tas"                          # tas here = low-res input channel
     ]
     assert PREDICTOR_VARS[MRSOL_IDX] == "mrsol", "Check MRSOL_IDX!"
 
@@ -263,9 +265,14 @@ def main():
     TIME_START = "2003-06-01"                               # ← NEW
     TIME_END   = "2003-08-31"                               # ← NEW
 
-    basedir = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_arrhenius'
+    #SRGAN_EXP = 'EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius'
+    #SRGAN_EXP = 'EPOCH100_tas_wsmto_ERAI_2003_arrhenius'
+    EXP = {'CNN': '', \
+        'SRGAN': 'EPOCH100_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius'}
+    basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/{EXP['SRGAN']}"
 
-    fig_outdir = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/ALE/'
+    fig_outdir = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/ALE/paper_revision2/'
+    os.makedirs(fig_outdir, exist_ok=True)
 
     # ── 1. Load data ───────────────────────────────────────────────────────────────
     ds_pred  = xr.open_dataset(f"{basedir}/predictor_1.nc")
@@ -403,7 +410,7 @@ def main():
 
     # ── 4. Load generator ──────────────────────────────────────────────────────────
     if MLMODEL == 'SRGAN':
-        basedir_generator = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_arrhenius'
+        basedir_generator = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/{EXP['SRGAN']}"
         file_generator = 'model_1_generator.h5'
     elif MLMODEL == 'CNN':
         basedir_generator = '/nobackup/rossby27/users/sm_yicwa/DATA_shared/AIES_revision_aug2026/CNN_models_ERAI/'
@@ -561,7 +568,8 @@ def main():
 
     plt.tight_layout()
     #plt.savefig(f"{fig_outdir}/ale_mrsol_srgan_fullgrid.png", dpi=150)
-    plt.savefig(f"{fig_outdir}/ale_mrsol_{MLMODEL}_{TIME_START}_{TIME_END}.png", dpi=150)  # ← CHANGED
+    fig_outfile = f"ale_mrsol_{MLMODEL}_{EXP[MLMODEL]}_{TIME_START}_{TIME_END}.png"
+    plt.savefig(f"{fig_outdir}/{fig_outfile}", dpi=150)  
     plt.show()
     #print("Saved: ale_mrsol_srgan_fullgrid.png")
     print(f"Saved: ale_mrsol_{MLMODEL}_{TIME_START}_{TIME_END}.png")          # ← CHANGED

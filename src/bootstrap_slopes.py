@@ -1022,8 +1022,8 @@ def get_parameters_moddiff(experiment, model_diff):
 
 def main():
 
-    #hpc = 'Arrhenius'
-    hpc = 'Atos'
+    hpc = 'Arrhenius'
+    #hpc = 'Atos'
     n_bootstrap = 1000
     method_bootstrap = 'moving_block' #'stationary', 'm_out_of_n', 'pairs'
     GCM = 'ERAI'  #'ECE' # ERAI
@@ -1031,17 +1031,20 @@ def main():
     #experiments = ['ERAI 2003 Season JJA', 'ERAI 2003 Day 20030815T1200']
     experiments = { \
         'EmiliaRomagna': {'ECE': ['ECE 2005 Season JJA', 'ECE 2050 Season JJA'], \
-                         'ERAI': ['ERAI 2003 Season JJA', 'ERAI 2003 Day 20030815T1200'] }, \
+                         #'ERAI': ['ERAI 2003 Season JJA', 'ERAI 2003 Day 20030815T1200'] }, \
+                         'ERAI': ['ERAI 2003 Day 20030815T1200'] }, \
         'Alps': {'ECE': ['ECE 2005 Season DJF', 'ECE 2050 Season DJF'], \
                  'ERAI': ['ERAI 2003 Season DJF'] }, \
          }
     #experiments = ['ECE 2005 Season DJF', 'ECE 2050 Season DJF']
     models = ['HCLIM12', 'HCLIM3', 'CNN', 'SRGAN']
     compared_models = [['HCLIM12', 'HCLIM3'], ['HCLIM3', 'CNN'], ['HCLIM3', 'SRGAN']]
+    #models = ['SRGAN']
+    #compared_models = [['HCLIM3', 'SRGAN']]
     models_diff = [f"{pair[1]} - {pair[0]}" for pair in compared_models]
     #print('models_diff', models_diff)
     #variable_names = ['mrsol', 'tas']
-    outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/bootstrap_slopes/{domain}/{GCM}/{method_bootstrap}/{hpc}/"
+    outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/bootstrap_slopes/paper_revision2/{domain}/{GCM}/{method_bootstrap}/{hpc}/"
     output_summary_file = f'{outdir_fig}/Bootstrap_scatter_slope_{method_bootstrap}_{n_bootstrap}_{GCM}_{domain}_{hpc}_summary_results.txt'
 
     os.makedirs(outdir_fig, exist_ok=True)

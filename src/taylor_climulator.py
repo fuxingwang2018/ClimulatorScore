@@ -17,9 +17,9 @@ import numpy as NP
 import matplotlib.pyplot as PLT
 import sys
 
-outpath = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/TaylorDiagram/paper_revision/'
+outpath = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/TaylorDiagram/paper_revision2/'
 variable = 'tas' #"pr"  #tas
-outfile = 'TaylorDiagram_ECE_wt_worog_' + str(variable) + '.png'
+outfile = 'TaylorDiagram_ECE_worog_' + str(variable) + '.png'
 
 if variable == 'tas':
     fig_suptitle = '' #'2-m air temperature'

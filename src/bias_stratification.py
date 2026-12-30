@@ -11,7 +11,7 @@ from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
 
 #  bias stratification plot with temperature
 MLMODEL = 'SRGAN' #'SRGAN' #-'CNN'
-VARIABLE =  'pr' #'pr', 'tas'
+VARIABLE =  'tas' #'pr', 'tas'
 YEAR = '2009'
 title_number = {'SRGAN': ['(c)', '(d)'], 'CNN': ['(a)', '(b)']}
 step_bin = {'tas': 5, 'pr': 50}
@@ -20,7 +20,8 @@ unit = {'tas': 'K', 'pr': 'mm/day'}
 #ML_SETUP='WTWPNOROG' #'WTWPWOROG_TEST2YR' #'NTNPNOROG'  #'WTWPWOROG'
 #ML_SETUP='NTNPNOROG_TEST2YR' 
 #ML_SETUP='WTWPNOROG_TEST2YR' 
-ML_SETUP='WTNPNOROG_TEST2YR' 
+#ML_SETUP='WTNPNOROG_TEST2YR' 
+ML_SETUP='NTNPNOROGWSM_TEST2YR' 
 
 fontsize_def = 18
 xlabel_def = {'tas': {'a': 'HCLIM3 temperature (K)', 'b': 'HCLIM3 temperature bin (K)'}, \
@@ -43,7 +44,7 @@ unit_convert = {'tas': {'HCLIM': 1, 'CNN': 1, 'SRGAN': 1}, \
     'pr': {'HCLIM': 86400, 'CNN': 1, 'SRGAN': 86400} }
 
 if MLMODEL == 'CNN':
-    if ML_SETUP == 'NTNPNOROG':
+    if ML_SETUP == 'NTNPNOROG' or ML_SETUP == 'NTNPNOROGWSM':
         path_ml = {'tas': '/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_HCLIM_CRM_T_withSM_whus/', \
             'pr': '/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_HCLIM_CRM_T_SM/'}
         file_ml = {'tas': 'simple_cnn_prediction_normalized_normal2009.nc', \
@@ -88,7 +89,12 @@ elif MLMODEL == 'SRGAN':
             'pr': '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_pr_wsm_corr_ERAI_2003_2009_arrhenius/'}
         file_ml = {'tas': 'predictant_ypred_2.nc', \
             'pr': 'predictant_ypred_2.nc'}
-
+    elif ML_SETUP == 'NTNPNOROGWSM_TEST2YR':
+        #path_ml = {'tas': '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna//SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius/', \
+        path_ml = {'tas': '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna//SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_E100_ERAI_2003_2009_arrhenius/', \
+            'pr': '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS//EPOCH100_pr_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_2009_arrhenius/'}
+        file_ml = {'tas': 'predictant_ypred_2.nc', \
+            'pr': 'predictant_ypred_2.nc'}
 
 # 2. Load Datasets
 ds_ref_full = xr.open_dataset(f'{path_ref[VARIABLE]}/{file_ref[VARIABLE]}')

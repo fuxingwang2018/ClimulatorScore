@@ -22,7 +22,9 @@ variables:
 #experiment: "SRGAN_NTWOROG_v2_CNN_ERAI_GPU_paper"
 #experiment: "CNN_WT_NT_ERAI_SCSTD_GPU_paper"
 #experiment: "SRGAN_WTWOROG_CNN_ERAI_PSD_paper"
-experiment: "SRGAN_WTNOROG_CNN_ERAI_PSD_paper"
+#experiment: "SRGAN_WTNOROG_CNN_ERAI_PSD_paper"
+#experiment: "SRGAN_NTNOROG_ERAI_test2y_2009"
+experiment: "SRGAN_NTNOROGWSM_ERAI_test2y_2009"
 MLEXP: ''
 CNNEXP: ''
 SRGANEXP: ''
@@ -38,7 +40,14 @@ data_path:
   # train 2000-2002, 2004-2008, test 2009, WTWOROG
   #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmto_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
   # train 2000-2002, 2004-2008, test 2009, WTNOROG
-  SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmt_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmt_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  # train 2000-2002, 2004-2008, test 2009, NTNOROG
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_nt_vb_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  # train 2000-2002, 2004-2008, test 2009, NTNOROGWSM
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_E100_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
+  #SRGAN 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_v2_ERAI_2003_2009_arrhenius/predictant_ypred_2.nc"
 
   # NTWOROG from Arrhenius
   #SRGAN_NTWOROG 3km tas:  "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_ERAI_2009_arrhenius/predictant_ypred_1.nc"
@@ -137,13 +146,14 @@ time_range:
 #output_dir: "${base_dir}/statistic_figs/1var/paper" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/SENS/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/SENS_2y/" 
-output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/TEST_2003_2009/" 
+#output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/TEST_2003_2009/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/CNN_WT/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/CNN_NT/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/SRGAN_NT/" 
 #output_dir: "${base_dir}/statistic_figs/1var/paper_revision1/2009/SRGAN_NTNOROG/" 
-#output_dir: "${base_dir}/statistic_figs/psd/" 
+output_dir: "${base_dir}/statistic_figs/psd/paper_revision2/" 
+#output_dir: "${base_dir}/statistic_figs/1var/paper_revision2/2009/TEST_2003_2009/" 
 
 statistics:
   #- rmse
@@ -184,15 +194,15 @@ unit_convert:
   'hfls': 1.0
 
 fig_parameters:
-  #'nrows_def': 2
-  #'ncols_def': 2
-  #'figsize_def': [22,15]
+  'nrows_def': 2
+  'ncols_def': 2
+  'figsize_def': [22,15]
   #'nrows_def': 2
   #'ncols_def': 3
   #'figsize_def': [20,10]
-  'nrows_def': 3
-  'ncols_def': 1
-  'figsize_def': [16,30]
+  #'nrows_def': 3
+  #'ncols_def': 1
+  #'figsize_def': [16,30]
   #'nrows_def': 5
   #'ncols_def': 1
   #'figsize_def': [13,40]

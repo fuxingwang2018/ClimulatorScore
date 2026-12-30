@@ -21,8 +21,8 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
     """
 
     var_name_modify = {\
-        #'tas': {'CNN': 'test', 'CNN_WTNOROG': 'test', 'CNN_NTNOROG': 'test',}, \
-        'tas': {'CNN': 'tas'}, \
+        'tas': {'CNN': 'test', 'CNN_WTNOROG': 'test', 'CNN_NTNOROG': 'test',}, \
+        #'tas': {'CNN': 'tas'}, \
         'hfls': {'CNN': 'test'}, \
         'mrsol': {'CNN': 'test'}, \
         #'pr': {'CNN': 'pr'}, \
@@ -85,7 +85,6 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
             experiment_val[experiment_name][var_name] = experiment_val[experiment_name][var_name][time_idx_range[str(experiment_name)][var_name]['start_idx'][0]:time_idx_range[str(experiment_name)][var_name]['end_idx'][0]]
             print('experiment_val:', experiment_val[experiment_name].keys())
         
-            #if 'HCLIM 12km' in experiment_name:
             #for psd, keep original 12km, comment the following line
             if '12km' in experiment_name:
                 experiment_val[experiment_name][var_name] = stats_tools.upsample_2d_array(experiment_val[experiment_name][var_name], upscale_factor = 4)
