@@ -24,9 +24,11 @@ def main():
     #model = 'SRGAN_T_WSMT_SCALETIME_BS50_LAMB01_ERAI_pred_2009_v2'
     #model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_ERAI_2003_ATOS'
     #model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_ERAI_2003_ARRHENIUS'
-    model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_v2_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP100_prelut_vg_adv001_m09_v2_ERAI_2003_ARRHENIUS'
     #model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_ERAI_2003_ARRHENIUS'
     #model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_v2_ERAI_2003_ARRHENIUS'
+    #model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_v3_ERAI_2003_ARRHENIUS'
+    model = 'SRGAN_T_WSM_EP50_prelut_vg_adv001_m09_v4_ERAI_2003_ARRHENIUS'
     #model = 'SRGAN_T_WSM_EP50_prelut_vh_adv001_m09_ERAI_2003_ARRHENIUS'
     #model = 'SRGAN_T_WSM_EP50_prelut_vf_adv001_m09_ERAI_2003_ARRHENIUS'
     #model = 'SRGAN_T_WSM_EP50_prelut_vf_adv001_m09_v2_ERAI_2003_ARRHENIUS'
@@ -117,11 +119,13 @@ def get_file(model, test_date):
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_lnoise0.1_ERAI_2003_predonly_arrhenius/"
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_lnoise0.1_v2_ERAI_2003_predonly_arrhenius/" # OK 2026 Aug 30
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_arrhenius" # 
-            basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vf_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_v2_ERAI_2003_predonly_arrhenius" # 
+            #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_v3_ERAI_2003_predonly_arrhenius" # 
+            basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH50_tas_wsm_prelut_vg_adv001_m09_v4_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ATOS/EPOCH100_tas_wsm_prelut_vg_adv001_m09_ERAI_2003_predonly_atos" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsm_prelut_vh_adv001_m09_ERAI_2003_predonly_arrhenius" # 
             #basedir = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/SG/SRGAN_OUT/ARRHENIUS/EPOCH100_tas_wsmo_tile_v2_ERAI_2003_predonly_arrhenius/"

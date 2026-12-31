@@ -46,8 +46,12 @@ def plot_and_save_maps(statistics, titles, output_file, vmin=None, vmax=None, cm
 def plot_and_save_maps_latlon(statistics, lat2d, lon2d, titles, output_file, \
     vmin=None, vmax=None, cmap='coolwarm', fig_parameters=None):
 
-
     add_text = False
+    #text_experiment, text_variable = 'sensitivity_exp', 'tas'
+    #text_experiment, text_variable = 'sensitivity_exp', 'pr'
+    text_experiment, text_variable = 'evaluation_exp', 'pr'
+    #text_experiment, text_variable = 'evaluation_exp', 'tas'
+
     print([type(x) for x in statistics])
     print([np.shape(x) for x in statistics])
     if np.isfinite(statistics).any():
@@ -81,7 +85,6 @@ def plot_and_save_maps_latlon(statistics, lat2d, lon2d, titles, output_file, \
 
     lon_flat = lon2d.flatten()
     lat_flat = lat2d.flatten()
-
 
     n_subplot = len(titles)
     plot_counter = 0
@@ -197,27 +200,22 @@ def plot_and_save_maps_latlon(statistics, lat2d, lon2d, titles, output_file, \
             'mean_bias': [-1.15, -0.06] } }, \
             } 
         """ 
-        #text_experiment, text_variable = 'sensitivity_exp', 'tas'
-        #text_experiment, text_variable = 'sensitivity_exp', 'pr'
-        text_experiment, text_variable = 'evaluation_exp', 'pr'
-        #text_experiment, text_variable = 'evaluation_exp', 'tas'
-        if not any('Correlation' in s for s in titles):
-            axes[i].text(text_x, text_y, f"{stat_domain_ave:.2f}",
+        #if not any('Correlation' in s for s in titles):
+        axes[i].text(text_x, text_y, f"{stat_domain_ave:.2f}",
                 color='white', fontsize=fontsize_def, ha='right', va='bottom',
                 bbox=dict(facecolor='black', alpha=0.5, edgecolor='none'))
 
-            if i > 0 and 'Mean Value' in title and add_text:
-                axes[i].text(text_rmse_x, text_rmse_y, f"RMSE: {stats_pre_define[text_experiment][text_variable]['rmse'][i-1]:.2f}",
-                #axes[i].text(text_rmse_x, text_rmse_y, f"RMSE: {stats_pre_define['evaluation_exp']['tas']['rmse'][i-1]:.2f}",
+        if i > 0 and 'Mean Value' in title and add_text:
+            axes[i].text(text_rmse_x, text_rmse_y, \
+                    f"RMSE: {stats_pre_define[text_experiment][text_variable]['rmse'][i-1]:.2f}",
                     color='white', fontsize=fontsize_def, ha='right', va='bottom',
                     bbox=dict(facecolor='black', alpha=0.5, edgecolor='none'))
-                axes[i].text(text_bias_x, text_bias_y, f"Bias: {stats_pre_define[text_experiment][text_variable]['mean_bias'][i-1]:.2f}",
-                #axes[i].text(text_bias_x, text_bias_y, f"Bias: {stats_pre_define['evaluation_exp']['tas']['mean_bias'][i-1]:.2f}",
+            axes[i].text(text_bias_x, text_bias_y, \
+                    f"Bias: {stats_pre_define[text_experiment][text_variable]['mean_bias'][i-1]:.2f}",
                     color='white', fontsize=fontsize_def, ha='right', va='bottom',
                     bbox=dict(facecolor='black', alpha=0.5, edgecolor='none'))
         plot_counter += 1
 
-    #cbar = fig.colorbar(contour, ax=axes, orientation="horizontal", shrink=0.7, aspect=40, pad=0.02)
     cbar = fig.colorbar(
         contour, 
         ax=axes, 
