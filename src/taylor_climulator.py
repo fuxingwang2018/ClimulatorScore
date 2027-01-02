@@ -16,11 +16,14 @@ from taylorDiagram import TaylorDiagram
 import numpy as NP
 import matplotlib.pyplot as PLT
 import sys
+import os
 
 outpath = '/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/TaylorDiagram/paper_revision2/'
-variable = 'tas' #"pr"  #tas
-outfile = 'TaylorDiagram_ECE_worog_' + str(variable) + '.png'
+os.makedirs(outpath, exist_ok=True)
 
+SRGAN_EXP = 'NTNOROG_WSM'
+variable = 'tas' #"pr"  #tas
+outfile = 'TaylorDiagram_ECE_' + str(SRGAN_EXP) + '_' + str(variable) + '.png'
 if variable == 'tas':
     fig_suptitle = '' #'2-m air temperature'
     # Reference std
@@ -33,22 +36,24 @@ if variable == 'tas':
               )
 
     # Sample std,rho: Be sure to check order and that correct numbers are placed!
-    # LNOISE0.1 WT WOROG
-    #samples = dict(ECEHI2HI=[[6.82, 0.98, "HCLIM12"],
-    #                   [6.50, 0.97, "CNN"],
-    #                   [6.02, 0.95, "SRGAN"]],
-    #           ECEMC2MC=[[6.84, 0.98, "HCLIM12"],
-    #                   [6.50, 0.97, "CNN"],
-    #                   [6.15, 0.95, "SRGAN"]],
-    #           ECEHM2HI=[[6.82, 0.98, "HCLIM12"],
-    #                   [6.50, 0.97, "CNN"],
-    #                   [5.93, 0.95, "SRGAN"]],
-    #           ECEHM2MC=[[6.82, 0.98, "HCLIM12"],
-    #                   [6.59, 0.97, "CNN"],
-    #                   [5.39, 0.95, "SRGAN"]],
-    #           )
-    # WT WOROG
-    samples = dict(ECEHI2HI=[[6.82, 0.98, "HCLIM12"],
+    if SRGAN_EXP == 'WTWOROG_LNOISE0.1':
+        # LNOISE0.1 WT WOROG
+        samples = dict(ECEHI2HI=[[6.82, 0.98, "HCLIM12"],
+                       [6.50, 0.97, "CNN"],
+                       [6.02, 0.95, "SRGAN"]],
+               ECEMC2MC=[[6.84, 0.98, "HCLIM12"],
+                       [6.50, 0.97, "CNN"],
+                       [6.15, 0.95, "SRGAN"]],
+               ECEHM2HI=[[6.82, 0.98, "HCLIM12"],
+                       [6.50, 0.97, "CNN"],
+                       [5.93, 0.95, "SRGAN"]],
+               ECEHM2MC=[[6.82, 0.98, "HCLIM12"],
+                       [6.59, 0.97, "CNN"],
+                       [5.39, 0.95, "SRGAN"]],
+               )
+    elif SRGAN_EXP == 'WTWOROG':
+        # WT WOROG
+        samples = dict(ECEHI2HI=[[6.82, 0.98, "HCLIM12"],
                        [6.54, 0.98, "CNN"],
                        [6.56, 0.99, "SRGAN"]],
                ECEMC2MC=[[6.84, 0.98, "HCLIM12"],
@@ -67,6 +72,27 @@ if variable == 'tas':
                        [6.59, 0.98, "CNN"],
                        [6.25, 0.99, "SRGAN"]],
                )
+    elif SRGAN_EXP == 'NTNOROG_WSM':
+        # WSN NTNOROG
+        samples = dict(ECEHI2HI=[[6.82, 0.98, "HCLIM12"],
+                       [6.54, 0.98, "CNN"],
+                       [5.62, 0.95, "SRGAN"]],
+               ECEMC2MC=[[6.84, 0.98, "HCLIM12"],
+                       [6.55, 0.97, "CNN"],
+                       [7.11, 0.95, "SRGAN"]],
+               ECEHI2MC=[[6.84, 0.98, "HCLIM12"],
+                       [6.59, 0.97, "CNN"],
+                       [5.64, 0.95, "SRGAN"]],
+               ECEMC2HI=[[6.82, 0.98, "HCLIM12"],
+                       [6.57, 0.98, "CNN"],
+                       [6.63, 0.95, "SRGAN"]],
+               ECEHM2HI=[[6.82, 0.98, "HCLIM12"],
+                       [6.32, 0.97, "CNN"],
+                       [6.88, 0.93, "SRGAN"]],
+               ECEHM2MC=[[6.84, 0.98, "HCLIM12"],
+                       [6.59, 0.98, "CNN"],
+                       [6.58, 0.94, "SRGAN"]],
+               )
 if variable == 'pr':
     fig_suptitle = '' #precipitation'
     # Reference std
@@ -79,22 +105,24 @@ if variable == 'pr':
               )
 
     # Sample std,rho: Be sure to check order and that correct numbers are placed!
-    # LNOISE_0.1 WP WOROG
-    #samples = dict(ECEHI2HI=[[7.36, 0.53, "HCLIM12"],
-    #                   [0.0, 0.0, "CNN"],
-    #                   [5.47, 0.45, "SRGAN"]],
-    #           ECEMC2MC=[[8.41, 0.54, "HCLIM12"],
-    #                   [0.0, 0.0, "CNN"],
-    #                   [7.17, 0.54, "SRGAN"]],
-    #           ECEHM2HI=[[7.36, 0.45, "HCLIM12"],
-    #                   [0.0, 0.0, "CNN"],
-    #                   [5.97, 0.47, "SRGAN"]],
-    #           ECEHM2MC=[[8.41, 0.54, "HCLIM12"],
-    #                   [0.0, 0.0, "CNN"],
-    #                   [7.06, 0.47, "SRGAN"]],
-    #           )
-    # LNOISE1.0 (default) WP WOROG
-    samples = dict(ECEHI2HI=[[7.36, 0.53, "HCLIM12"],
+    if SRGAN_EXP == 'WTWOROG_LNOISE0.1':
+       # LNOISE_0.1 WP WOROG
+       samples = dict(ECEHI2HI=[[7.36, 0.53, "HCLIM12"],
+                       [0.0, 0.0, "CNN"],
+                       [5.47, 0.45, "SRGAN"]],
+               ECEMC2MC=[[8.41, 0.54, "HCLIM12"],
+                       [0.0, 0.0, "CNN"],
+                       [7.17, 0.54, "SRGAN"]],
+               ECEHM2HI=[[7.36, 0.45, "HCLIM12"],
+                       [0.0, 0.0, "CNN"],
+                       [5.97, 0.47, "SRGAN"]],
+               ECEHM2MC=[[8.41, 0.54, "HCLIM12"],
+                       [0.0, 0.0, "CNN"],
+                       [7.06, 0.47, "SRGAN"]],
+               )
+    elif SRGAN_EXP == 'WTWOROG':
+        # LNOISE1.0 (default) WP WOROG
+        samples = dict(ECEHI2HI=[[7.36, 0.53, "HCLIM12"],
                        [5.07, 0.50, "CNN"],
                        [6.29, 0.56, "SRGAN"]],
                ECEMC2MC=[[8.41, 0.54, "HCLIM12"],

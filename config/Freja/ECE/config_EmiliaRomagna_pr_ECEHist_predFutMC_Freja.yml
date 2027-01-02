@@ -1,0 +1,171 @@
+base_dir: "/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna"
+base_dir_cnn: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_ECEARTH_T_withSM_whus"
+#ECE, HIST
+#GCM: "ICHEC-EC-EARTH_HIST"
+#FIRST_YEAR_12km: "1995"
+#LAST_YEAR_12km: "2005"
+#FIRST_YEAR_3km: "1995"
+#LAST_YEAR_3km: "2005"
+#ECE, MC
+GCM: "ICHEC-EC-EARTH_RCP85_MC"
+FIRST_YEAR_12km: "2040"
+LAST_YEAR_12km: "2050"
+FIRST_YEAR_3km: "2040"
+LAST_YEAR_3km: "2050"
+#ERAI
+#GCM: "ECMWF-ERAINT"
+#FIRST_YEAR_12km: "2000"
+#LAST_YEAR_12km: "2009"
+#FIRST_YEAR_3km: "2000"
+#LAST_YEAR_3km: "2009"
+
+variables: 
+  - "pr"
+#"tas" "hfls" "mrsol"
+
+#MC2MC:
+experiment: "SRGAN_pr_wsm_ECEFutMC_2050"
+SRGANEXP: "EPOCH100_pr_wsm_ECEHist_predFutMC_arrhenius"
+CNNEXP: 'ECE-MC2MC_prediction.nc'
+MLEXP: ''
+
+#HI2HI
+#experiment: "SRGAN_pr_wpr_worog_ECEHist_2005"
+#SRGANEXP: "EPOCH100_pr_wpr_worog_ECEHist_atos"
+#CNNEXP: 'ECE-HI2HI_prediction.nc'
+
+#HM2HM, 2005
+#experiment: "SRGAN_pr_wpr_worog_ECEHistFutMC_2005"
+#SRGANEXP: "EPOCH100_pr_wpr_worog_ECEHistFutMC_atos"
+#CNNEXP: 'ECE-HM2HM_hist_2005_prediction.nc'
+
+#HM2HM, 2050
+#experiment: "SRGAN_pr_wpr_worog_ECEHistFutMC_2050"
+#SRGANEXP: "EPOCH100_pr_wpr_worog_ECEHistFutMC_atos"
+#CNNEXP: 'ECE-HM2HM_mc_2050_prediction.nc'
+
+#HI2MC
+#experiment: "SRGAN_pr_wpr_worog_ECEHis_predFutMC_2050"
+#SRGANEXP: "EPOCH100_EPOCH100_pr_wpr_worog_ECEHist_predFutMC_atos"
+#CNNEXP: 'ECE-HI2MC_mc_2050_prediction.nc'
+
+#MC2HI
+#experiment: "SRGAN_pr_wpr_worog_ECEFutMC_predHist_2005"
+#SRGANEXP: "EPOCH100_EPOCH100_pr_wpr_worog_ECEFutMC_predHist_atos"
+#CNNEXP: 'ECE-MC2HI_hist_2005_prediction.nc'
+
+FREQUENCY: '6hr'
+
+data_path:
+  HCLIM 3km pr: "${base_dir}/cropped/${GCM}/3km/6hr/pr/pr_3km_6hr_${FIRST_YEAR_3km}01010300-${LAST_YEAR_3km}12312100.nc"
+  HCLIM 12km pr: "${base_dir}/cropped/${GCM}/12km/6hr/pr/pr_12km_6hr_${FIRST_YEAR_12km}01010300-${LAST_YEAR_12km}12312100.nc"
+
+  #ECE, Hist + MC, 2001-2005
+  #SRGAN 3km tas: "${base_dir}/SG/SRGAN_OUT/ECE/${MLEXP}/predictant_ypred_1.nc"
+  #CNN 3km tas: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_ECEARTH_T_withSM_whus/simple_cnn_prediction_normalized_comb_2005.nc"
+  #ECE, Hist + MC, 2046-2050
+  #SRGAN 3km tas: "${base_dir}/SG/SRGAN_OUT/ECE/${MLEXP}/predictant_ypred_2.nc"
+  #CNN 3km tas: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_ECEARTH_T_withSM_whus/simple_cnn_prediction_normalized_comb_2050.nc"
+
+  #ECE, Hist 1996-2005
+  #SRGAN 3km tas: "${base_dir}/SG/SRGAN_OUT/ECE/${MLEXP}/predictant_ypred_1.nc"
+  ##CNN 3km tas: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_ECEARTH_T_withSM_whus/simple_cnn_prediction_normalized.nc"   #ECEHI2HI
+  #CNN 3km tas: "/nobackup/rossby27/users/sm_yicwa/DATA_shared/Climulator/Emulator_ECEARTH_T_withSM_whus/simple_cnn_prediction_normalized_mc_2005.nc"    #ECEMC2HI
+
+  #ECE, MC 2041-2050
+  CNN 3km pr: "/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/CNN/${CNNEXP}"
+  SRGAN 3km pr: "${base_dir}/SG/SRGAN_OUT/ARRHENIUS/ECE/${SRGANEXP}/predictant_ypred_1.nc"
+
+reference_experiment:
+  HCLIM_HI 3km:
+  HCLIM_HI 12km: 'HCLIM 3km'
+  CNN 3km: 'HCLIM 3km'
+  SRGAN 3km: 'HCLIM 3km'
+
+time_range:
+  #HCLIM 12km: {'mrsol': {'start_date': ["1995-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #            'tas': {'start_date': ["1995-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #            'target': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6} }
+  #HCLIM 3km: {'mrsol': {'start_date': ["1995-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #           'tas': {'start_date': ["1995-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #           'target': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6} }
+  #SRGAN 3km: {'mrsol':{'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6, }, 
+  #            'tas':{'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #            'target': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6} }
+  #CNN 3km: {'mrsol': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #         'tas': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6}, 
+  #         'target': {'start_date': ["2005-01-01 00:00"], 'end_date': ["2005-12-31 24:00"], 'step_hours': 6} }
+
+  HCLIM 12km: {'mrsol': {'start_date': ["2040-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+              'pr': {'start_date': ["2040-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6} }
+  HCLIM 3km: {'mrsol': {'start_date': ["2040-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+             'pr': {'start_date': ["2040-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+             'target': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6} }
+  SRGAN 3km: {'mrsol':{'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6, }, 
+              'pr':{'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+              'target': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6} }
+  CNN 3km: {'mrsol': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+           'pr': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6}, 
+           'target': {'start_date': ["2050-01-01 00:00"], 'end_date': ["2050-12-31 24:00"], 'step_hours': 6} }
+
+  #HCLIM 12km: {'mrsol': {'start_date': ["2090-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, 
+  #            'pr': {'start_date': ["2089-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, }
+  #HCLIM 3km: {'mrsol': {'start_date': ["2089-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, 
+  #           'pr': {'start_date': ["2089-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, }
+  #SRGAN 3km: {'mrsol':{'start_date': ["2099-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6, }, 
+  #            'pr':{'start_date': ["2099-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, }
+  #CNN 3km: {'mrsol': {'start_date': ["2099-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, 
+  #         'pr': {'start_date': ["2099-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}, }
+  #target: {'start_date': ["2099-01-01 00:00"], 'end_date': ["2099-12-31 24:00"], 'step_hours': 6}
+
+#output_dir: "${base_dir}/statistic_figs/ECE/tas/wt_worog" 
+output_dir: "${base_dir}/statistic_figs/ECE/wsm/ECEFutMC" 
+
+statistics:
+  - rmse
+  ##- cpl_corr
+  - correlation
+  - mean_bias
+  #- variance_ratio
+  #- wasserstein
+  #- percentile_99
+  - mean_value
+  #- abs_value
+  - std
+
+min_max_scale:
+  'rmse': 
+  #'correlation': [0.88, 1.00]
+  ##'cpl_corr':
+  'correlation':
+  'mean_bias':
+  #'variance_ratio':
+  #'wasserstein':
+  #'percentile_99': 
+  'mean_value': [260, 290]
+  #'abs_value':
+  'std':
+
+abs_value_max_scale:
+  'pr': 0.5
+  'tas': 1.0
+  'mrsol': 1.0
+  'hfls': 1.0
+
+unit_convert:
+  'pr': 86400.0
+  'tas': 1.0
+  'mrsol': 1.0
+  'hfls': 1.0
+
+fig_parameters:
+  'nrows_def': 2
+  'ncols_def': 2
+  'figsize_def': [22,15]
+  #'nrows_def': 1
+  #'ncols_def': 2
+  #'figsize_def': [21,7]
+  'fontsize_def': 24
+  'nlevels_def': 11
+  'extend_def': 'max'

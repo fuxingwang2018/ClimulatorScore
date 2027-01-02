@@ -42,7 +42,7 @@ models = {
 
 experiment = 'ERAI 2003 Day 20030815T1200'
 
-outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/pdp/"
+outdir_fig = f"/nobackup/rossby26/users/sm_fuxwa/AI/Emilia_Romagna/statistic_figs/pdp/paper_revision2/"
 os.makedirs(outdir_fig, exist_ok=True)
 
 # Helper function to clean values
@@ -64,12 +64,17 @@ for name, cfg in models.items():
     basedir, x_file, y_file = \
         plot_scatter.get_file(cfg['shortname'], experiment)
     print('basedir, x_file, y_file', basedir, x_file, y_file)
+
+    if 'SRGAN' in name:
+        srgan_experiment = os.path.basename(os.path.normpath(basedir))
+
     #ds_pred = xr.open_dataset(cfg['predictor'])
     #ds_ypred = xr.open_dataset(cfg['predictant'])
-    if 'HCLIM 3km' in name:
-        ds_pred = xr.open_dataset(f"{x_file}")
-    else:
-        ds_pred = xr.open_dataset(f"{basedir}/{x_file}")
+    #if 'HCLIM 3km' in name:
+    #    ds_pred = xr.open_dataset(f"{x_file}")
+    #else:
+    #    ds_pred = xr.open_dataset(f"{basedir}/{x_file}")
+    ds_pred = xr.open_dataset(f"{basedir}/{x_file}")
     ds_ypred = xr.open_dataset(f"{basedir}/{y_file}")
 
     # Clean variables
@@ -127,7 +132,7 @@ plt.ylabel('Regional average air temperature ($T_{2m}$) [K]', fontsize=11)
 plt.grid(True, linestyle='--', alpha=0.6)
 plt.legend(frameon=True, fontsize=10)
 plt.tight_layout()
-plt.savefig(f'{outdir_fig}/PDP_1D_MultiModel_EmiliaRomagna_v2.png', dpi=300)
+plt.savefig(f'{outdir_fig}/PDP_1D_MultiModel_EmiliaRomagna_{srgan_experiment}.png', dpi=300)
 plt.close()
 
 # -------------------------------------------------------------
@@ -176,7 +181,7 @@ cbar.set_label(r'$\Delta T_{as}$ [K] ($\theta_{max} - \theta_{min}$)', fontsize=
 
 #plt.suptitle('Spatial sensitivity ($\Delta T_{2m}$ to soil moisture perturbation)', fontsize=14, fontweight='bold', y=0.98)
 plt.subplots_adjust(right=0.9, hspace=0.1, wspace=0.05)
-plt.savefig(f'{outdir_fig}/PDP_2D_MultiModel_Comparison_v2.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{outdir_fig}/PDP_2D_MultiModel_Comparison_{srgan_experiment}.png', dpi=300, bbox_inches='tight')
 plt.close()
 
 print("Processing complete! Figures 'PDP_1D_MultiModel_EmiliaRomagna.png' and 'PDP_2D_MultiModel_Comparison.png' saved.")

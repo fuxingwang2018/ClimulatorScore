@@ -25,8 +25,8 @@ def get_data(experiment_dict, variables, unit_convert, time_idx_range):
         #'tas': {'CNN': 'tas'}, \
         'hfls': {'CNN': 'test'}, \
         'mrsol': {'CNN': 'test'}, \
-        #'pr': {'CNN': 'pr'}, \
-        'pr': {'STRIDE': 'prcp', 'CNN': 'test', 'CNN_WT': 'test', 'CNN_NT': 'test', 'CNN_NPNOROG': 'test', 'CNN_WPNOROG': 'pr',}, \
+        'pr': {'CNN': 'pr'}, \
+        #'pr': {'STRIDE': 'prcp', 'CNN': 'test', 'CNN_WT': 'test', 'CNN_NT': 'test', 'CNN_NPNOROG': 'test', 'CNN_WPNOROG': 'pr',}, \
         'snc': {'CNN': 'test'}, \
         }
 

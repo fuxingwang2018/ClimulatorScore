@@ -3,7 +3,7 @@
 #SBATCH -t 01:00:00 
 ###SBATCH -n 1  ##ntasks 
 ###SBATCH --mem=16G
-#SBATCH -J st1vtasECE 
+#SBATCH -J st1vECE 
 #SBATCH --chdir=/nobackup/rossby26/users/sm_fuxwa/AI/log_stats
 #SBATCH --error=%x-%j.error 
 #SBATCH --output=%x-%j.out
@@ -18,14 +18,16 @@ module load Mambaforge/23.3.1-1-hpc1
 DOMAIN='EmiliaRomagna'
 #DOMAIN='TestDomain'
 #VARIABLE='tas_mrsol' #'pr' #tas
-VARIABLE='tas' #'pr' #tas
+VARIABLE='pr' #'pr' #tas
 GCM='ECE'
 #PERIOD='Hist'
 #PERIOD='FutMC'
 #PERIOD='Hist_predFutMC'
 #PERIOD='FutMC_predHist'
 #PERIOD='HistFutMC'
-PERIOD_LIST=('Hist' 'FutMC' 'HistFutMC' 'Hist_predFutMC' 'FutMC_predHist')
+#PERIOD_LIST=('Hist' 'FutMC' 'HistFutMC')
+PERIOD_LIST=('HistFutMC_predHist')
+#PERIOD_LIST=('Hist_predFutMC' 'FutMC_predHist')
 #GCM='ERAI'
 #GCM='ERAI_2009'
 #GCM='ERAI_2003'
@@ -45,14 +47,11 @@ cd $HOME/Script/ClimulatorScore/src
 for PERIOD in ${PERIOD_LIST[@]} ; do
 
     #python main.py -c \
-        /nobackup/rossby27/users/sm_yicwa/PROJECTS/01-PROJ_emulator/04-evaluation_fuxing/ClimulatorScore/config/config_${DOMAIN}_Freja.yml
+    #   /nobackup/rossby27/users/sm_yicwa/PROJECTS/01-PROJ_emulator/04-evaluation_fuxing/ClimulatorScore/config/config_${DOMAIN}_Freja.yml
     python main.py -c \
         $HOME/Script/ClimulatorScore/config/Freja/${GCM}/config_${DOMAIN}_${VARIABLE}_${GCM}${PERIOD}_Freja.yml
 
 done
-
-#python taylor_climulator.py
-#python plot_scatter.py
 
 current_date_time="`date`";
 echo The run ends at $current_date_time
